@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser Fighting Game</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <div class="header-controls">
+            <h1>Browser Brawl</h1>
+            <div class="header-buttons">
+                <button id="settings-btn" class="settings-btn" onclick="game.toggleSettings()">⚙</button>
+                <button id="fullscreen-btn" class="fullscreen-btn" onclick="game.toggleFullscreen()">⛶</button>
+            </div>
+        </div>
+        <div id="settings-menu" class="settings-menu" style="display: none;">
+            <h3>Settings</h3>
+            <div class="setting-item">
+                <label>Sound Effects:</label>
+                <button id="sound-toggle" class="toggle-btn" onclick="game.toggleSound()">ON</button>
+            </div>
+            <div class="setting-item">
+                <label>Performance Mode:</label>
+                <button id="performance-toggle" class="toggle-btn" onclick="game.togglePerformanceMode()">Normal</button>
+            </div>
+            <button class="close-settings" onclick="game.toggleSettings()">Close</button>
+        </div>
+        <div id="mode-selection" class="mode-selection">
+            <h2>Select Game Mode</h2>
+            <button onclick="game.startSinglePlayer()" class="mode-button">Story Mode</button>
+            <button onclick="game.startArcadeMode()" class="mode-button arcade-mode">Arcade Mode</button>
+            <button onclick="game.startScrollingMode()" class="mode-button scrolling-mode">Adventure Mode</button>
+            <button onclick="game.startMultiplayer()" class="mode-button">Multiplayer</button>
+        </div>
+        <div id="character-selection" class="character-selection" style="display: none;">
+            <h2 id="character-select-title">Select Characters</h2>
+            <div class="character-select-panels">
+                <div class="character-panel" id="p1-panel">
+                    <h3>Player 1</h3>
+                    <div id="p1-grid" class="character-grid"></div>
+                </div>
+                <div class="character-panel" id="p2-panel">
+                    <h3>Player 2</h3>
+                    <div id="p2-grid" class="character-grid"></div>
+                </div>
+            </div>
+            <div class="character-actions">
+                <button class="mode-button" onclick="game.confirmCharacterSelection()">Confirm</button>
+                <button class="mode-button" onclick="game.backToMenu()">Back</button>
+            </div>
+        </div>
+        <div class="ui-top">
+            <div class="player-info">
+                <div class="health-bar">
+                    <div class="health-fill" id="player1-health"></div>
+                </div>
+                <span id="player1-name">Player 1</span>
+            </div>
+            <div class="round-info" id="round-info">Round 1</div>
+            <div class="player-info" id="player2-info">
+                <div class="health-bar">
+                    <div class="health-fill" id="player2-health"></div>
+                </div>
+                <span id="player2-name">Player 2</span>
+            </div>
+            <div class="score-info" id="score-info" style="display: none;">
+                <span>Score: <span id="player-score">0</span></span>
+                <span>Lives: <span id="player-lives">3</span></span>
+                <span id="wave-info" style="display: none;">Wave: <span id="wave-number">1</span></span>
+                <span id="timer-info" style="display: none;">Time: <span id="game-timer">0:00</span></span>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="controls">
+            <div class="control-section">
+                <h3>Player 1 (Red)</h3>
+                <p>Move: A/D | Jump: W | Block: S</p>
+                <p>Attack: Space | Special: Left Shift</p>
+            </div>
+            <div class="control-section" id="player2-controls">
+                <h3>Player 2 (Blue)</h3>
+                <p>Move: ←/→ | Jump: ↑ | Block: ↓</p>
+                <p>Attack: Enter | Special: Right Shift</p>
+            </div>
+            <div class="control-section" id="ai-info" style="display: none;">
+                <h3 id="ai-level-name">AI Enemy</h3>
+                <p>ESC: Pause Game | Space: Resume</p>
+                <p id="ai-enemies-info">Defeat enemies to advance levels!</p>
+            </div>
+        </div>
+        <div id="game-message" class="game-message hidden"></div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
